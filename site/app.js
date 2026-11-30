@@ -182,6 +182,7 @@
             if (k.startsWith("medwiki-pearl-")) localStorage.setItem(k, String(v));
           });
         }
+        scheduleSyncPush();
         if (onDone) onDone(true);
       } catch {
         if (onDone) onDone(false);
@@ -234,6 +235,7 @@
       scheduleReview(id, level);
     }
     saveJson("medwiki-mastery", masteryMap);
+    scheduleSyncPush();
     renderSidebar(getHash());
   }
 
@@ -333,6 +335,7 @@
       bookmarks = [id, ...bookmarks.filter((x) => x !== id)].slice(0, 20);
     }
     saveJson("medwiki-bookmarks", bookmarks);
+    scheduleSyncPush();
     renderSidebar(getHash());
   }
   function pushRecent(id) {
@@ -874,6 +877,7 @@
           <button class="filter-pill ${dashMasteryFilter === "ready" ? "active" : ""}" data-mfilter="ready"><span class="mastery-dot dot-green"></span> ${readyCount} Ready</button>
           <button class="filter-pill ${dashMasteryFilter === "shaky" ? "active" : ""}" data-mfilter="shaky"><span class="mastery-dot dot-amber"></span> ${shakyCount} Shaky</button>
           <button class="filter-pill ${dashMasteryFilter === "review" ? "active" : ""}" data-mfilter="review"><span class="mastery-dot dot-red"></span> ${reviewCount} Review</button>
+          <button class="filter-pill" id="dashSyncBtn" title="Automatic free sync across PC, iPhone & iPad">☁️ Cloud Sync</button>
           <button class="filter-pill" id="exportBackupBtn" title="Download backup of Mastery, Bookmarks & Ward Pearls">Export Backup</button>
           <label class="filter-pill" style="cursor:pointer;" title="Restore backup JSON">Import<input type="file" id="importBackupInput" accept=".json" class="hidden" /></label>
         </div>
@@ -964,6 +968,8 @@
         renderHome();
       });
     });
+    const dashSyncBtn = document.getElementById("dashSyncBtn");
+    if (dashSyncBtn) dashSyncBtn.addEventListener("click", openSyncModal);
     document.getElementById("exportBackupBtn").addEventListener("click", exportStudyBackup);
     document.getElementById("importBackupInput").addEventListener("change", (e) => {
       const f = e.target.files && e.target.files[0];
@@ -1309,7 +1315,8 @@
     if (ta && status) {
       ta.addEventListener("input", () => {
         localStorage.setItem(pearlKey, ta.value);
-        status.textContent = "Saved locally on this device ✓";
+        scheduleSyncPush();
+        status.textContent = getSyncToken() ? "Saved & syncing to cloud ✓" : "Saved locally on this device ✓";
       });
       document.getElementById("copyPearlBtn").addEventListener("click", () => {
         const mdOut = `### Ward Pearls — ${a.title}\n${ta.value || "(empty)"}`;
@@ -2668,6 +2675,325 @@ ALERT: ${rfs[0] || "Do not miss critical red flag!"}
     });
   }
 
+  // ---------------- Private GitHub Gist Cloud Sync ----------------
+  const SYNC_FILE = "med-wiki-sync.json";
+  const SYNC_DESC = "Med-Wiki Private Study Sync (auto-managed)";
+  const syncBtn = document.getElementById("syncBtn");
+  const syncDot = document.getElementById("syncDot");
+  const syncModal = document.getElementById("syncModal");
+  const syncBackdrop = document.getElementById("syncBackdrop");
+  const syncClose = document.getElementById("syncClose");
+  const syncModalDot = document.getElementById("syncModalDot");
+  const syncStatusText = document.getElementById("syncStatusText");
+  const syncSetupSteps = document.getElementById("syncSetupSteps");
+  const syncTokenInput = document.getElementById("syncTokenInput");
+  const syncConnectBtn = document.getElementById("syncConnectBtn");
+  const syncNowBtn = document.getElementById("syncNowBtn");
+  const syncDisconnectBtn = document.getElementById("syncDisconnectBtn");
+
+  let syncDebounceTimer = null;
+  let syncInFlight = false;
+  let lastPullAttempt = 0;
+
+  function getSyncToken() {
+    return (localStorage.getItem("medwiki-sync-token") || "").trim();
+  }
+  function getSyncGistId() {
+    return (localStorage.getItem("medwiki-sync-gist") || "").trim();
+  }
+  function getLocalUpdatedAt() {
+    return Number(localStorage.getItem("medwiki-sync-updated") || "0");
+  }
+  function isSyncDirty() {
+    return localStorage.getItem("medwiki-sync-dirty") === "true";
+  }
+
+  function setSyncUI(state, text) {
+    // state: idle | ok | busy | err
+    if (syncDot) syncDot.className = `sync-dot ${state}`;
+    if (syncModalDot) syncModalDot.className = `sync-dot ${state}`;
+    if (syncStatusText && text) syncStatusText.textContent = text;
+    if (syncBtn && text) syncBtn.title = `Cloud Sync: ${text}`;
+    const connected = Boolean(getSyncToken());
+    if (syncSetupSteps) syncSetupSteps.classList.toggle("hidden", connected);
+    if (syncConnectBtn) syncConnectBtn.textContent = connected ? "Update Token" : "Connect & Sync";
+    if (syncNowBtn) syncNowBtn.classList.toggle("hidden", !connected);
+    if (syncDisconnectBtn) syncDisconnectBtn.classList.toggle("hidden", !connected);
+  }
+
+  function collectSyncPayload() {
+    const pearls = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("medwiki-pearl-")) {
+        const val = localStorage.getItem(k);
+        if (val) pearls[k] = val;
+      }
+    }
+    return {
+      version: 1,
+      updatedAt: getLocalUpdatedAt() || Date.now(),
+      bookmarks,
+      masteryMap,
+      dueMap,
+      pearls,
+      recents
+    };
+  }
+
+  function applySyncPayload(cloud, mergeMode) {
+    if (!cloud || typeof cloud !== "object") return false;
+    const localNewer = getLocalUpdatedAt() > (Number(cloud.updatedAt) || 0);
+
+    if (Array.isArray(cloud.bookmarks)) {
+      bookmarks = mergeMode
+        ? Array.from(new Set([...bookmarks, ...cloud.bookmarks])).slice(0, 20)
+        : cloud.bookmarks;
+      saveJson("medwiki-bookmarks", bookmarks);
+    }
+    if (cloud.masteryMap && typeof cloud.masteryMap === "object") {
+      masteryMap = mergeMode
+        ? (localNewer ? { ...cloud.masteryMap, ...masteryMap } : { ...masteryMap, ...cloud.masteryMap })
+        : { ...cloud.masteryMap };
+      saveJson("medwiki-mastery", masteryMap);
+    }
+    if (cloud.dueMap && typeof cloud.dueMap === "object") {
+      dueMap = mergeMode
+        ? (localNewer ? { ...cloud.dueMap, ...dueMap } : { ...dueMap, ...cloud.dueMap })
+        : { ...cloud.dueMap };
+      saveJson("medwiki-due", dueMap);
+    }
+    if (Array.isArray(cloud.recents)) {
+      recents = mergeMode
+        ? Array.from(new Set([...recents, ...cloud.recents])).slice(0, 6)
+        : cloud.recents;
+      saveJson("medwiki-recents", recents);
+    }
+    if (cloud.pearls && typeof cloud.pearls === "object") {
+      Object.entries(cloud.pearls).forEach(([k, v]) => {
+        if (!k.startsWith("medwiki-pearl-")) return;
+        const localVal = localStorage.getItem(k) || "";
+        if (!mergeMode || !localVal || !localNewer) {
+          localStorage.setItem(k, String(v));
+        }
+      });
+    }
+    const ts = Math.max(getLocalUpdatedAt(), Number(cloud.updatedAt) || Date.now());
+    localStorage.setItem("medwiki-sync-updated", String(ts));
+    return true;
+  }
+
+  async function ghGistFetch(url, token, options = {}) {
+    const res = await fetch(url, {
+      ...options,
+      cache: "no-store",
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(options.body ? { "Content-Type": "application/json" } : {}),
+        ...(options.headers || {})
+      }
+    });
+    if (!res.ok) {
+      const msg = res.status === 401
+        ? "Invalid token — please check your GitHub token."
+        : res.status === 403
+          ? "Token missing 'gist' permission."
+          : `GitHub API error (${res.status})`;
+      throw new Error(msg);
+    }
+    return res.json();
+  }
+
+  async function findOrCreateGist(token) {
+    let gistId = getSyncGistId();
+    if (gistId) {
+      try {
+        return await ghGistFetch(`https://api.github.com/gists/${gistId}`, token);
+      } catch (err) {
+        if (/Invalid token|permission/i.test(err.message)) throw err;
+        localStorage.removeItem("medwiki-sync-gist");
+      }
+    }
+    const list = await ghGistFetch("https://api.github.com/gists?per_page=100", token);
+    const found = Array.isArray(list) && list.find((g) => g.files && g.files[SYNC_FILE]);
+    if (found) {
+      localStorage.setItem("medwiki-sync-gist", found.id);
+      return await ghGistFetch(`https://api.github.com/gists/${found.id}`, token);
+    }
+    const payload = collectSyncPayload();
+    const created = await ghGistFetch("https://api.github.com/gists", token, {
+      method: "POST",
+      body: JSON.stringify({
+        description: SYNC_DESC,
+        public: false,
+        files: { [SYNC_FILE]: { content: JSON.stringify(payload, null, 2) } }
+      })
+    });
+    localStorage.setItem("medwiki-sync-gist", created.id);
+    localStorage.setItem("medwiki-sync-dirty", "false");
+    return created;
+  }
+
+  async function pushToCloud() {
+    const token = getSyncToken();
+    if (!token || syncInFlight) return;
+    if (!navigator.onLine) {
+      setSyncUI("idle", "Offline — saved locally; will sync automatically when back online.");
+      return;
+    }
+    syncInFlight = true;
+    setSyncUI("busy", "Syncing changes to private GitHub Gist…");
+    try {
+      const gist = await findOrCreateGist(token);
+      const payload = collectSyncPayload();
+      await ghGistFetch(`https://api.github.com/gists/${gist.id}`, token, {
+        method: "PATCH",
+        body: JSON.stringify({
+          files: { [SYNC_FILE]: { content: JSON.stringify(payload, null, 2) } }
+        })
+      });
+      localStorage.setItem("medwiki-sync-dirty", "false");
+      localStorage.setItem("medwiki-sync-updated", String(payload.updatedAt));
+      const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      setSyncUI("ok", `Synced at ${t} · Private Gist connected`);
+    } catch (err) {
+      setSyncUI("err", err.message || "Sync failed — will retry automatically.");
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  async function syncWithCloud(mergeMode = false) {
+    const token = getSyncToken();
+    if (!token || syncInFlight) return;
+    if (!navigator.onLine) {
+      setSyncUI("idle", "Offline — saved locally; will sync automatically when back online.");
+      return;
+    }
+    syncInFlight = true;
+    lastPullAttempt = Date.now();
+    setSyncUI("busy", "Checking private GitHub Gist…");
+    try {
+      const gist = await findOrCreateGist(token);
+      const fileObj = gist.files && gist.files[SYNC_FILE];
+      let cloud = null;
+      if (fileObj && fileObj.content) {
+        try { cloud = JSON.parse(fileObj.content); } catch {}
+      }
+      const cloudTs = Number(cloud && cloud.updatedAt) || 0;
+      const localTs = getLocalUpdatedAt();
+      const dirty = isSyncDirty();
+
+      if (cloud && (mergeMode || dirty)) {
+        applySyncPayload(cloud, true);
+        const merged = collectSyncPayload();
+        merged.updatedAt = Date.now();
+        await ghGistFetch(`https://api.github.com/gists/${gist.id}`, token, {
+          method: "PATCH",
+          body: JSON.stringify({
+            files: { [SYNC_FILE]: { content: JSON.stringify(merged, null, 2) } }
+          })
+        });
+        localStorage.setItem("medwiki-sync-updated", String(merged.updatedAt));
+        localStorage.setItem("medwiki-sync-dirty", "false");
+        renderRoute();
+      } else if (cloud && cloudTs > localTs) {
+        applySyncPayload(cloud, false);
+        localStorage.setItem("medwiki-sync-dirty", "false");
+        renderRoute();
+      } else if (localTs > cloudTs) {
+        const payload = collectSyncPayload();
+        await ghGistFetch(`https://api.github.com/gists/${gist.id}`, token, {
+          method: "PATCH",
+          body: JSON.stringify({
+            files: { [SYNC_FILE]: { content: JSON.stringify(payload, null, 2) } }
+          })
+        });
+        localStorage.setItem("medwiki-sync-dirty", "false");
+      }
+
+      const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      setSyncUI("ok", `Synced at ${t} · Private Gist connected`);
+    } catch (err) {
+      setSyncUI("err", err.message || "Sync failed — check your token or connection.");
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  function scheduleSyncPush() {
+    localStorage.setItem("medwiki-sync-updated", String(Date.now()));
+    localStorage.setItem("medwiki-sync-dirty", "true");
+    if (!getSyncToken()) return;
+    clearTimeout(syncDebounceTimer);
+    syncDebounceTimer = setTimeout(() => {
+      pushToCloud();
+    }, 1800);
+  }
+
+  function openSyncModal() {
+    if (!syncModal) return;
+    if (syncTokenInput) syncTokenInput.value = getSyncToken();
+    const connected = Boolean(getSyncToken());
+    if (!connected) {
+      setSyncUI("idle", "Not connected — study progress is currently saved on this device only.");
+    }
+    syncModal.classList.remove("hidden");
+    if (syncTokenInput && !connected) syncTokenInput.focus();
+  }
+
+  function closeSyncModal() {
+    if (syncModal) syncModal.classList.add("hidden");
+  }
+
+  if (syncBtn) syncBtn.addEventListener("click", openSyncModal);
+  if (syncBackdrop) syncBackdrop.addEventListener("click", closeSyncModal);
+  if (syncClose) syncClose.addEventListener("click", closeSyncModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && syncModal && !syncModal.classList.contains("hidden")) {
+      closeSyncModal();
+    }
+  });
+
+  if (syncConnectBtn) {
+    syncConnectBtn.addEventListener("click", async () => {
+      const raw = (syncTokenInput && syncTokenInput.value || "").trim();
+      if (!raw) {
+        setSyncUI("err", "Please paste your GitHub Personal Access Token first.");
+        return;
+      }
+      localStorage.setItem("medwiki-sync-token", raw);
+      localStorage.removeItem("medwiki-sync-gist");
+      await syncWithCloud(true);
+    });
+  }
+
+  if (syncNowBtn) {
+    syncNowBtn.addEventListener("click", () => syncWithCloud(true));
+  }
+
+  if (syncDisconnectBtn) {
+    syncDisconnectBtn.addEventListener("click", () => {
+      localStorage.removeItem("medwiki-sync-token");
+      localStorage.removeItem("medwiki-sync-gist");
+      localStorage.removeItem("medwiki-sync-dirty");
+      if (syncTokenInput) syncTokenInput.value = "";
+      setSyncUI("idle", "Disconnected — local study progress is still safe on this device.");
+    });
+  }
+
+  window.addEventListener("online", () => {
+    if (getSyncToken()) syncWithCloud(isSyncDirty());
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && getSyncToken() && Date.now() - lastPullAttempt > 30000) {
+      syncWithCloud(false);
+    }
+  });
+
   // ---------------- Router ----------------
   function getHash() {
     return (window.location.hash || "#home").replace(/^#/, "");
@@ -2720,6 +3046,13 @@ ALERT: ${rfs[0] || "Do not miss critical red flag!"}
 
   window.addEventListener("hashchange", renderRoute);
   renderRoute();
+
+  // Initialize Cloud Sync on startup if connected
+  if (getSyncToken()) {
+    syncWithCloud(false);
+  } else {
+    setSyncUI("idle", "Not connected — study progress is currently saved on this device only.");
+  }
 
   // Register offline Service Worker over http(s)
   if ("serviceWorker" in navigator && /^https?:/.test(window.location.protocol)) {
