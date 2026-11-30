@@ -1,0 +1,5 @@
+# Keep raw RemNote exports & archives private on your PC — never push to GitHub!
+Source-notes/
+*.zip
+.DS_Store
+Thumbs.db

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Med-Wiki — Clinical Reference &amp; Ward Companion</title>
+  <meta name="description" content="Lifelong personal medical clinical reference & ward companion — Markdown-backed, Obsidian-compatible & offline-ready." />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Med-Wiki" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Frosted Top Navigation -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#home" class="brand" id="brandLink">
+          <span class="brand-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>Med-Wiki</strong>
+            <small>Clinical Companion</small>
+          </span>
+        </a>
+      </div>
+
+      <!-- Command Palette Trigger -->
+      <button id="cmdTrigger" class="cmd-trigger" aria-label="Open search command palette">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="cmd-placeholder">Search diagnosis, symptom, lab, red flag…</span>
+        <span class="cmd-keys"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+      </button>
+
+      <div class="topbar-right">
+        <!-- 3-Way Mode Switcher (AMBOSS-inspired) -->
+        <div class="mode-segmented" role="group" aria-label="Reading mode">
+          <button class="seg-btn" data-mode="ward" title="Ward Mode: clean full clinical reference">Ward</button>
+          <button class="seg-btn" data-mode="highyield" title="High-Yield Mode: spotlight buzzwords & cutoffs">High-Yield</button>
+          <button class="seg-btn" data-mode="study" title="Study Mode: hide key sections for active recall">Study</button>
+        </div>
+
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="themeIconMoon" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="backdrop hidden"></div>
+
+    <!-- 3-Column Editorial Layout -->
+    <div class="layout">
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-inner" id="sidebarContent"></div>
+      </aside>
+
+      <main id="mainContent" class="main-content" tabindex="-1"></main>
+
+      <aside id="tocRail" class="toc-rail hidden" aria-label="On this page">
+        <div class="toc-inner" id="tocContent"></div>
+      </aside>
+    </div>
+
+    <!-- Mobile iOS-Style Bottom Navigation Bar -->
+    <nav class="mobile-tabbar" aria-label="Quick mobile navigation">
+      <a href="#home" class="tab-item" data-tab="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <button class="tab-item" id="mobileSearchTab" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Search</span>
+      </button>
+      <a href="#symptoms" class="tab-item" data-tab="symptoms">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Symptoms</span>
+      </a>
+      <a href="#quiz" class="tab-item" data-tab="quiz">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Quiz</span>
+      </a>
+      <a href="#toolkit" class="tab-item" data-tab="toolkit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v7l4 9a2 2 0 0 1-1.8 2.8H6.8A2 2 0 0 1 5 19l4-9V3z"/><line x1="8" y1="3" x2="16" y2="3"/></svg>
+        <span>Labs</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Spotlight Command Palette Modal (Linear / Notion style) -->
+  <div id="cmdModal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Search Med-Wiki">
+    <div class="cmd-backdrop" id="cmdBackdrop"></div>
+    <div class="cmd-panel">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmdInput" type="text" placeholder="Type a diagnosis, symptom, lab finding, or action…" autocomplete="off" />
+        <button id="cmdClose" class="cmd-esc">ESC</button>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="wiki-data.js"></script>
+  <script src="extra-modules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
