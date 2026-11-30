@@ -66,6 +66,8 @@ ALERT: Hyperkalaemia Ladder — 1) PROTECT: IV Ca Gluconate → 2) SHIFT: Insuli
 
 ## Pathophysiology & Anatomical Framework
 
+![Nephron Map: Pre-Renal (NSAIDs vs ACEi/ARB), Intrinsic Renal (ATN / Glomerular / Interstitial), Post-Renal Obstruction & Diuretic Sites](images/nephron-aki-diuretics.svg)
+
 Think **PRE → IN → POST** (*Blood to kidney → Kidney itself → Urine out*):
 
 | Category | Core Mechanism | Classic Causes |

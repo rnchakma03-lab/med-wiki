@@ -51,6 +51,8 @@ ALERT: Iron-Deficiency Anaemia in an Adult Man or Post-Menopausal Woman = GI Mal
 
 ## Investigations & Labs
 
+![Anaemia Visual Approach by MCV (Microcytic TAILS, Normocytic by Reticulocytes, Macrocytic Megaloblastic vs Non-Megaloblastic) & Classic Blood Film Findings](images/anaemia-mcv-blood-film.svg)
+
 1. **First-Line Panel:** **FBE** (Hb, MCV, MCHC, WCC, Platelets), **Blood film** (compare RBC size against a small lymphocyte!), **Reticulocyte count**.
 2. **Microcytic Workup:** **Iron studies** (Serum **ferritin** = best measure of iron stores; remember **functional iron deficiency** in [[Chronic Kidney Disease (CKD)]] has normal/high ferritin + low TSAT due to **↑ hepcidin** blocking **ferroportin**!).
 3. **Macrocytic Workup:** **Vitamin B₁₂** (requires gastric parietal cell **Intrinsic Factor** → absorbed in **terminal ileum**) & **Folate** + LFTs + TSH.

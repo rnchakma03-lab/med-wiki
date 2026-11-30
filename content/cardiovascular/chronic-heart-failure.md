@@ -103,6 +103,8 @@ Start all 4 early at tolerated doses (rather than maxing one first):
 
 ## Pathophysiology
 
+![Frank–Starling Curve in HFrEF (shift with GDMT & frusemide) and Left-Sided vs Right-Sided Heart Failure Symptom Map](images/heart-failure-frank-starling.svg)
+
 - **Vicious Neurohormonal Cycle:** ↓ CO → **SNS + RAAS + ADH activation** → arteriolar vasoconstriction (↑ afterload) + Na⁺/water retention (↑ preload) → **ventricular dilatation, fibrosis & adverse remodelling** → further ↓ contractility.
 - **Flat Frank–Starling Curve:** In a failing heart, extra preload produces minimal stroke volume gain but marked pulmonary congestion — which is why **diuresis can actually *improve* stroke volume** by reducing wall stress!
 - **High-Output HF:** Severe anaemia, thyrotoxicosis, AV fistula, beriberi, Paget disease, sepsis.

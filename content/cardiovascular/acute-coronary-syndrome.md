@@ -57,6 +57,8 @@ ALERT: Always screen for Aortic Dissection (tearing back pain, pulse deficit) & 
 
 ## Investigations & Labs
 
+![STEMI ECG Evolution (Hyperacute T → Convex ST Elevation → Pathologic Q + T Inversion → Old MI) and Coronary Territory Localisation](images/ecg-acs-evolution.svg)
+
 1. **Immediate 12-Lead ECG (< 10 minutes):** Look for **ST elevation** (localises territory), ST depression, T-wave inversion, pathological Q waves, arrhythmias. Repeat serially!
 2. **Serial High-Sensitivity Troponin:** Detects myocyte necrosis (rise and/or fall distinguishes MI from unstable angina).
 3. **Bloods:** FBC (anaemia worsens demand ischaemia), UEC (contrast/drug safety), Lipids, HbA1c, Coags.

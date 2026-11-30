@@ -481,6 +481,44 @@
         continue;
       }
 
+      // Standalone Markdown Image ![Caption](src) or Obsidian ![[file.png|Caption]] (groups consecutive images)
+      const isImgLine = (l) =>
+        /^\s*!\[[^\]]*\]\([^)]+\)\s*$/.test(l) || /^\s*!\[\[[^\]]+\]\]\s*$/.test(l);
+      if (isImgLine(line)) {
+        const figs = [];
+        while (i < lines.length && isImgLine(lines[i])) {
+          const rawImg = lines[i].trim();
+          let src = "";
+          let caption = "";
+          const mdM = rawImg.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+          const obsM = rawImg.match(/^!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/);
+          if (mdM) {
+            caption = mdM[1].trim();
+            src = mdM[2].trim();
+          } else if (obsM) {
+            src = obsM[1].trim();
+            caption = (obsM[2] || "").trim();
+          }
+          if (src && !/^(https?:|data:|\/|\.\.?\/|images\/)/i.test(src)) {
+            src = `images/${src}`;
+          }
+          const safeSrc = escapeHtml(src);
+          const safeCap = escapeHtml(caption);
+          figs.push(`
+            <figure class="clinical-figure">
+              <div class="clinical-figure-wrap">
+                <img src="${safeSrc}" alt="${safeCap || "Clinical diagram"}" loading="lazy" data-zoom-src="${safeSrc}" data-zoom-cap="${safeCap}" />
+                <span class="zoom-hint" aria-hidden="true">⤢ Zoom</span>
+              </div>
+              ${safeCap ? `<figcaption class="clinical-caption" data-caption="${safeCap}">${formatInline(caption)}</figcaption>` : ""}
+            </figure>
+          `);
+          i++;
+        }
+        out.push(figs.length > 1 ? `<div class="clinical-gallery">${figs.join("")}</div>` : figs[0]);
+        continue;
+      }
+
       // HR
       if (/^\s*---+\s*$/.test(line)) {
         out.push("<hr />");
@@ -2954,6 +2992,49 @@ ALERT: ${rfs[0] || "Do not miss critical red flag!"}
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && syncModal && !syncModal.classList.contains("hidden")) {
       closeSyncModal();
+    }
+    if (e.key === "Escape" && imgLightbox && !imgLightbox.classList.contains("hidden")) {
+      closeImgLightbox();
+    }
+  });
+
+  // ---------------- Clinical Image Lightbox & Study Mode Caption Reveal ----------------
+  const imgLightbox = document.getElementById("imgLightbox");
+  const imgLightboxBackdrop = document.getElementById("imgLightboxBackdrop");
+  const imgLightboxClose = document.getElementById("imgLightboxClose");
+  const imgLightboxImg = document.getElementById("imgLightboxImg");
+  const imgLightboxCaption = document.getElementById("imgLightboxCaption");
+
+  function openImgLightbox(src, caption) {
+    if (!imgLightbox || !imgLightboxImg) return;
+    imgLightboxImg.src = src;
+    imgLightboxImg.alt = caption || "Clinical figure";
+    if (imgLightboxCaption) {
+      imgLightboxCaption.textContent = caption || "";
+      imgLightboxCaption.classList.toggle("hidden", !caption);
+    }
+    imgLightbox.classList.remove("hidden");
+  }
+
+  function closeImgLightbox() {
+    if (!imgLightbox) return;
+    imgLightbox.classList.add("hidden");
+    if (imgLightboxImg) imgLightboxImg.src = "";
+  }
+
+  if (imgLightboxBackdrop) imgLightboxBackdrop.addEventListener("click", closeImgLightbox);
+  if (imgLightboxClose) imgLightboxClose.addEventListener("click", closeImgLightbox);
+
+  document.addEventListener("click", (e) => {
+    const cap = e.target.closest(".clinical-caption");
+    if (cap && readingMode === "study" && !cap.classList.contains("revealed")) {
+      cap.classList.add("revealed");
+      return;
+    }
+    const img = e.target.closest(".clinical-figure img[data-zoom-src]");
+    if (img) {
+      const capText = readingMode === "study" ? "" : img.getAttribute("data-zoom-cap") || "";
+      openImgLightbox(img.getAttribute("data-zoom-src"), capText);
     }
   });
 

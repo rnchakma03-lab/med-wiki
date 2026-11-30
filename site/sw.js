@@ -1,4 +1,4 @@
-const CACHE_NAME = "med-wiki-v3";
+const CACHE_NAME = "med-wiki-v4";
 const ASSETS = [
   "./",
   "./index.html",

@@ -49,6 +49,8 @@ ALERT: Rising INR (Factor VII short half-life!) + Encephalopathy / Hypoglycaemia
 
 ## Investigations & Labs
 
+![Jaundice & LFT Pattern Pathway: Pre-Hepatic (Unconjugated) → Hepatic (Hepatocellular ↑ALT/AST) → Post-Hepatic (Cholestatic ↑ALP/GGT)](images/jaundice-bilirubin-pathway.svg)
+
 1. **Injury vs. Function Panel:**
    - **ALT** (liver-specific, t½ ~47h) & **AST** (liver + muscle/heart/RBCs, t½ ~17h). **AST:ALT > 2** favours **alcohol-associated hepatitis** (mitochondrial AST release + Vit B₆ deficiency ↓ ALT); **< 1** favours MASLD/viral.
    - **ALP + GGT:** Both raised = **hepatobiliary** source; **↑ ALP + normal GGT** = **bone / placenta / non-hepatic**.

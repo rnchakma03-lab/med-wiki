@@ -48,6 +48,8 @@ ALERT: Calcium (Ca²⁺) & Platelet Phospholipid Surface are MANDATORY cofactors
 
 ## Pathophysiology (Primary vs. Secondary Haemostasis)
 
+![Coagulation Cascade: Primary Haemostasis, Intrinsic (aPTT / Heparin), Extrinsic (PT/INR / Warfarin), Common Pathway (DOACs) & DIC Pattern](images/coagulation-cascade.svg)
+
 ### 1. Primary Haemostasis (Platelet Plug)
 - Exposed subendothelial collagen binds **vWF** → platelets adhere via **GP1b** receptor → activate & release **ADP + TXA₂** (lowers cAMP → ↑ free Ca²⁺ → aggregation; *prostacyclin does the opposite!*) → platelets cross-link via **GP2b/3a** + **fibrinogen**.
 - **Aspirin** irreversibly inhibits **COX-1** → ↓ **TXA₂** → inhibits platelet aggregation.

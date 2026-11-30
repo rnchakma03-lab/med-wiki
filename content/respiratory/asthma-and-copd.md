@@ -51,6 +51,8 @@ ALERT: Acute Severe Exacerbation — Silent chest / Exhaustion / Hypoxia / Hyper
 
 ## Investigations & Labs
 
+![Spirometry Flow–Volume Loops: Normal vs Obstructive ("Scooped-Out" Concave Curve) vs Restrictive ("Witch's Hat" Reduced Volume)](images/spirometry-obstructive-vs-restrictive.svg)
+
 1. **Spirometry (Gold Standard):**
    - **Obstructive hallmark:** **↓ FEV₁/FVC (< 0.70)** *(note: ratio declines naturally with age)*.
    - **Severity:** Graded by **FEV₁ % predicted**.
