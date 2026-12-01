@@ -11,10 +11,17 @@
   const articleByTitleLower = new Map();
   const symptomIndex = new Map(); // normalized symptom -> { label, articles[] }
 
+  const toArr = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+
   ARTICLES.forEach((a) => {
+    a.symptoms = toArr(a.symptoms);
+    a.redFlags = toArr(a.redFlags);
+    a.tags = toArr(a.tags);
+    a.sources = toArr(a.sources);
+    a.backlinks = toArr(a.backlinks);
     articleById.set(a.id, a);
     articleByTitleLower.set(a.title.toLowerCase(), a);
-    (a.symptoms || []).forEach((s) => {
+    a.symptoms.forEach((s) => {
       const key = s.trim().toLowerCase();
       if (!symptomIndex.has(key)) {
         symptomIndex.set(key, { label: s.trim(), slug: slugify(s), articles: [] });
@@ -347,16 +354,17 @@
   function formatInline(text) {
     let s = escapeHtml(text);
 
-    // [[WikiLinks]]
+    // [[WikiLinks]] (decode &amp; before matching so titles with '&' resolve cleanly)
     s = s.replace(/\[\[([^\]]+)\]\]/g, (_, target) => {
-      const clean = target.trim();
+      const cleanHtml = target.trim();
+      const cleanRaw = cleanHtml.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
       const match =
-        articleByTitleLower.get(clean.toLowerCase()) ||
-        ARTICLES.find((a) => a.title.toLowerCase().includes(clean.toLowerCase()));
+        articleByTitleLower.get(cleanRaw.toLowerCase()) ||
+        ARTICLES.find((a) => a.title.toLowerCase().includes(cleanRaw.toLowerCase()));
       if (match) {
-        return `<a class="wikilink" data-article-id="${match.id}" href="#${match.systemSlug}/${match.id}">${escapeHtml(clean)}</a>`;
+        return `<a class="wikilink" data-article-id="${match.id}" href="#${match.systemSlug}/${match.id}">${cleanHtml}</a>`;
       }
-      return `<span class="wikilink">${escapeHtml(clean)}</span>`;
+      return `<span class="wikilink">${cleanHtml}</span>`;
     });
 
     s = s.replace(/`([^`]+)`/g, "<code>$1</code>");

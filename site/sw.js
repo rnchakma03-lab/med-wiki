@@ -1,4 +1,4 @@
-const CACHE_NAME = "med-wiki-v5";
+const CACHE_NAME = "med-wiki-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -26,22 +26,20 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-first for same-origin GETs (always shows latest updates online; seamless offline cache fallback)
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || !event.request.url.startsWith(self.location.origin)) {
     return;
   }
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
