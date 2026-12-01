@@ -53,6 +53,8 @@ ALERT: Always rule out IE in any patient with unexplained fever + new murmur, pr
 
 ## Investigations & Labs
 
+![Infective Endocarditis Peripheral Stigmata Atlas ("FROM JANE"): Painful Osler Nodes vs Painless Janeway Lesions, Splinter Haemorrhages & Retinal Roth Spots](images/endocarditis-peripheral-signs.svg)
+
 ### Infective Endocarditis — **Modified Duke Criteria**
 1. **Blood Cultures FIRST (BEFORE antibiotics!):** Multiple sets from separate sites — starting antibiotics early causes falsely negative cultures.
 2. **Echocardiography:** **TTE** first → if negative and suspicion persists, **TEE** (far higher sensitivity for vegetations & abscesses).

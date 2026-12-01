@@ -58,6 +58,8 @@ ALERT: Rapidly falling eGFR (Crescents = RPGN) OR Haemoptysis + Haematuria (Anti
 
 ## Major Glomerular Diseases
 
+![Glomerular Disease Visual Comparison: Nephritic Syndrome (Cola Urine, RBC Casts, HTN) vs Nephrotic Syndrome (Frothy Urine, >3.5g/day Protein, Severe Oedema, Thrombosis)](images/nephritic-vs-nephrotic-visual.svg)
+
 ### Nephrotic Pattern (> 3.5 g/day proteinuria)
 - **Minimal Change Disease:** **Young child (2–6 yrs)**; **normal Light Microscopy**, negative IF, **Electron Microscopy = podocyte foot-process effacement**.
 - **Membranous GN:** **Adults** (primary: anti-PLA₂R; secondary: Hep B/C, SLE, drugs); **subepithelial immune deposits** → silver stain **"spike-and-dome"**.

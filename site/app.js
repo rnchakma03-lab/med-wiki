@@ -704,6 +704,10 @@
       <a href="#pharmacology" class="nav-link ${isActive("pharmacology") ? "active" : ""}">
         <span class="nav-link-left"><span>Drug Traps</span></span>
       </a>
+      <a href="#mnemonics" class="nav-link ${isActive("mnemonics") ? "active" : ""}">
+        <span class="nav-link-left"><span>Triads &amp; Memory Tricks</span></span>
+        <span class="nav-count">${(MODULES.triadsAndMnemonics || []).length}</span>
+      </a>
       <a href="#toolkit" class="nav-link ${isActive("toolkit") ? "active" : ""}">
         <span class="nav-link-left"><span>AU Labs &amp; Calculators</span></span>
       </a>
@@ -873,6 +877,13 @@
           </div>
           <strong>OSCE &amp; Drug Traps</strong>
           <span>Interactive history/exam checklists &amp; lethal prescribing traps.</span>
+        </a>
+        <a href="#mnemonics" class="bento-action">
+          <div class="bento-icon" style="background:var(--study-soft);color:var(--study);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 20 2 20 12 2"/></svg>
+          </div>
+          <strong>Triads &amp; Memory Tricks (${(MODULES.triadsAndMnemonics || []).length})</strong>
+          <span>Classic clinical triads, pentads &amp; symptom mnemonics with Recall Quiz.</span>
         </a>
       </div>
     `;
@@ -1199,6 +1210,28 @@
           <div class="snapshot-tile"><div class="snapshot-label">Cornerstone Management</div><div class="snapshot-value">${escapeHtml(a.snapshotManagement)}</div></div>
         </section>
       `;
+    }
+
+    // 2b. AUTO-INJECTED ON-PAGE CLASSIC TRIADS & MEMORY TRICKS
+    const pageTriads = (MODULES.triadsAndMnemonics || []).filter((t) => t.linkId === a.id);
+    if (pageTriads.length) {
+      html += `<section class="article-mnemonic-stack" aria-label="Memory Tricks and Triads">`;
+      pageTriads.forEach((t) => {
+        html += `
+          <div class="article-mnemonic-card">
+            <div class="article-mnemonic-head">
+              <span class="badge badge-mnemonic">${escapeHtml(t.type)} · Memory Trick</span>
+              <strong>${escapeHtml(t.name)}</strong>
+              <span class="mnemonic-code">${escapeHtml(t.mnemonic)}</span>
+            </div>
+            <div class="triad-nodes">
+              ${t.items.map((it, idx) => `<div class="triad-node-pill"><span class="triad-num">${idx + 1}</span><span>${escapeHtml(it)}</span></div>`).join("")}
+            </div>
+            <div class="article-mnemonic-pearl">${escapeHtml(t.pearl)}</div>
+          </div>
+        `;
+      });
+      html += `</section>`;
     }
 
     // 3. CLINICIAN-FIRST 4-TAB SWITCHER
@@ -1970,6 +2003,7 @@
       { title: "Start Random Case Quiz", sub: `Practice ${VIGNETTES.length} self-test clinical vignettes`, badge: "Quiz", action: () => (window.location.hash = "#quiz") },
       { title: "OSCE History & Exam Checklists", sub: "Interactive Deakin CP history & abdominal exam checklists", badge: "OSCE", action: () => (window.location.hash = "#osce") },
       { title: "High-Yield Drug & Prescribing Traps", sub: "Triple Whammy, ARNI washout, pregnancy & emergency traps", badge: "Drugs", action: () => (window.location.hash = "#pharmacology") },
+      { title: "Triads, Pentads & Memory Tricks", sub: "28 classic clinical triads (Charcot, Virchow, Beck, SAD, FROM JANE, CRAB) with recall quiz", badge: "Memory", action: () => (window.location.hash = "#mnemonics") },
       { title: "Open Australian Normal Lab Ranges & Calculators", sub: "UEC, VBG, Corrected Ca, Anion Gap, CURB-65, Light's, R-Value", badge: "Toolkit", action: () => (window.location.hash = "#toolkit") },
       { title: "New Diagnosis Markdown Builder", sub: "Create a Year 2–4 Markdown page with zero YAML syntax hassle", badge: "Create", action: () => (window.location.hash = "#builder") },
       { title: "Browse Symptoms → Differentials", sub: "Filter diagnoses by presenting complaint", badge: "Lookup", action: () => (window.location.hash = "#symptoms") },
@@ -2289,6 +2323,101 @@
         cb.checked = false;
         cb.closest(".osce-item").classList.remove("done");
       });
+    });
+  }
+
+  // ---------------- View 10b: Triads, Pentads & Memory Tricks Hub ----------------
+  let mnemSystemFilter = "all";
+  let mnemTypeFilter = "all";
+  let mnemQuizMode = "show"; // show | hide-disease | hide-criteria
+
+  function renderMnemonics() {
+    tocRail.classList.add("hidden");
+    const allItems = MODULES.triadsAndMnemonics || [];
+    const filtered = allItems.filter((t) => {
+      const sysOk = mnemSystemFilter === "all" || t.systemSlug === mnemSystemFilter;
+      const typeOk = mnemTypeFilter === "all" || t.type === mnemTypeFilter;
+      return sysOk && typeOk;
+    });
+
+    let html = `
+      <nav class="breadcrumb"><a href="#home">Dashboard</a> <span>/</span> <span>Triads &amp; Memory Tricks</span></nav>
+      <div class="article-header">
+        <h1>Triads, Pentads &amp; Memory Tricks</h1>
+        <p class="article-oneliner">High-yield visual triads, classic pentads, and symptom mnemonics across every Year 1 system — switch on Recall Mode to test yourself!</p>
+      </div>
+
+      <div class="filter-bar" style="margin-bottom:10px;">
+        <button class="filter-pill ${mnemTypeFilter === "all" ? "active" : ""}" data-mtype="all">All (${allItems.length})</button>
+        <button class="filter-pill ${mnemTypeFilter === "Triad" ? "active" : ""}" data-mtype="Triad">Triads &amp; Pentads (${allItems.filter((x) => x.type === "Triad").length})</button>
+        <button class="filter-pill ${mnemTypeFilter === "Mnemonic" ? "active" : ""}" data-mtype="Mnemonic">Mnemonics &amp; Acronyms (${allItems.filter((x) => x.type === "Mnemonic").length})</button>
+      </div>
+
+      <div class="filter-bar" style="margin-bottom:14px;">
+        <button class="filter-pill ${mnemSystemFilter === "all" ? "active" : ""}" data-msys="all">All Systems</button>
+        ${SYSTEMS.map((s) => `<button class="filter-pill ${mnemSystemFilter === s.slug ? "active" : ""}" data-msys="${s.slug}">${escapeHtml(s.short)}</button>`).join("")}
+      </div>
+
+      <div class="filter-bar" style="margin-bottom:18px;">
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);align-self:center;margin-right:4px;">Active Recall:</span>
+        <button class="filter-pill ${mnemQuizMode === "show" ? "active" : ""}" data-mquiz="show">Show All</button>
+        <button class="filter-pill ${mnemQuizMode === "hide-disease" ? "active" : ""}" data-mquiz="hide-disease">Quiz: Hide Disease</button>
+        <button class="filter-pill ${mnemQuizMode === "hide-criteria" ? "active" : ""}" data-mquiz="hide-criteria">Quiz: Hide Triad / Symptoms</button>
+      </div>
+
+      <div class="triad-grid">
+    `;
+
+    filtered.forEach((t) => {
+      const hideDis = mnemQuizMode === "hide-disease";
+      const hideCrit = mnemQuizMode === "hide-criteria";
+      html += `
+        <div class="triad-card" data-tid="${escapeHtml(t.id)}">
+          <div class="triad-card-top">
+            <span class="badge badge-mnemonic">${escapeHtml(t.type)}</span>
+            <span class="badge badge-muted">${escapeHtml(t.system)}</span>
+          </div>
+          <h3 class="triad-title ${hideDis ? "triad-masked" : ""}" data-mask-label="Tap to reveal disease &amp; triad name">
+            ${escapeHtml(t.name)}
+            <span class="triad-disease-sub">→ ${escapeHtml(t.disease)}</span>
+          </h3>
+          <div class="triad-mnemonic-banner ${hideCrit ? "triad-masked" : ""}" data-mask-label="Tap to reveal mnemonic">
+            ${escapeHtml(t.mnemonic)}
+          </div>
+          <div class="triad-nodes ${hideCrit ? "triad-masked" : ""}" data-mask-label="Tap to reveal symptoms / criteria">
+            ${t.items.map((it, idx) => `<div class="triad-node-pill"><span class="triad-num">${idx + 1}</span><span>${escapeHtml(it)}</span></div>`).join("")}
+          </div>
+          <p class="triad-pearl">${escapeHtml(t.pearl)}</p>
+          <div class="triad-card-footer">
+            <a href="#${t.linkSys}/${t.linkId}" class="triad-link">Open full clinical page →</a>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `</div>`;
+    mainEl.innerHTML = html;
+
+    mainEl.querySelectorAll("[data-mtype]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mnemTypeFilter = btn.getAttribute("data-mtype");
+        renderMnemonics();
+      });
+    });
+    mainEl.querySelectorAll("[data-msys]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mnemSystemFilter = btn.getAttribute("data-msys");
+        renderMnemonics();
+      });
+    });
+    mainEl.querySelectorAll("[data-mquiz]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mnemQuizMode = btn.getAttribute("data-mquiz");
+        renderMnemonics();
+      });
+    });
+    mainEl.querySelectorAll(".triad-masked").forEach((el) => {
+      el.addEventListener("click", () => el.classList.remove("triad-masked"));
     });
   }
 
@@ -3112,6 +3241,7 @@ ALERT: ${rfs[0] || "Do not miss critical red flag!"}
     else if (hash === "emergencies") renderEmergencies();
     else if (hash === "osce") renderOsce();
     else if (hash === "pharmacology") renderPharmacology();
+    else if (hash === "mnemonics") renderMnemonics();
     else if (hash === "toolkit") renderToolkit();
     else if (hash === "builder") renderBuilder();
     else if (hash.startsWith("system/")) renderSystem(hash.slice("system/".length));

@@ -50,6 +50,8 @@ ALERT: Purulent Fluid / Low Glucose = Empyema (Drain!) · High Amylase = Pancrea
 
 ## Investigations & Labs
 
+![Chest X-Ray & Bedside Exam Pattern Recognition: Pleural Effusion Meniscus Sign vs Pneumonia vs Pneumothorax vs Pulmonary Oedema](images/cxr-respiratory-patterns.svg)
+
 ### 1. Pleural Effusion Workup
 - **Light's Criteria** (most accurate) + quick rule of thumb: pleural protein **< 30 g/L** favours transudate, **> 30 g/L** favours exudate.
 - **Special Pleural Fluid Clues:**

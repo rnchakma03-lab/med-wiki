@@ -40,6 +40,8 @@ year: Year 1
 
 ## Overview & Acute Triage
 
+![Chest X-Ray & Bedside Exam Pattern Recognition: Tension Pneumothorax (Tracheal Shift Away) vs Pleural Effusion vs Lobar Pneumonia vs Pulmonary Oedema](images/cxr-respiratory-patterns.svg)
+
 This page brings together four critical lower respiratory pathologies: **Pulmonary Embolism (PE)** (vascular obstruction), **Acute Respiratory Distress Syndrome (ARDS)** (diffuse alveolar damage / permeability oedema), **Bronchiectasis** (irreversible destructive bronchial dilation), and **Pneumothorax** (air in the pleural space).
 
 ```flowchart

@@ -51,6 +51,8 @@ ALERT: Always Exclude Infectious Colitis Before Escalating Immunosuppression  | 
 
 ## Chief Symptoms & Presentation
 
+![Inflammatory Bowel Disease Visual Comparison: Crohn's Disease (Mouth-to-Anus Skip Lesions, Transmural, Fistulae) vs Ulcerative Colitis (Continuous from Rectum, Mucosal, Bloody Diarrhoea)](images/ibd-crohns-vs-uc-visual.svg)
+
 - **Crohn Disease:** Abdominal pain (often RLQ), chronic diarrhoea (sometimes bloody), weight loss, fever during flares, malabsorption (B12/iron/fat-soluble vitamins in terminal ileal disease), **perianal disease** (fissures, skin tags, fistulae), and obstructive symptoms from strictures.
 - **Ulcerative Colitis:** **Bloody diarrhoea** with mucus, urgency, and tenesmus (mucosal ulceration damages the epithelial barrier, causing bleeding, exudation, and impaired water absorption). Classified by extent: **proctitis**, **left-sided colitis**, or **extensive colitis / pancolitis**.
 - **Extraintestinal Manifestations (Systemic Inflammation):**

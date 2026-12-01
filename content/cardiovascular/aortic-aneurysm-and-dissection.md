@@ -67,6 +67,8 @@ ALERT: NEVER anticoagulate or thrombolyse suspected ACS until Aortic Dissection 
 
 ## Chief Symptoms & Presentation
 
+![Aortic Emergencies Visual Guide: Stanford Type A (Ascending — Emergency Surgery) vs Stanford Type B (Descending — IV BP Control) & Ruptured AAA Classic Triad](images/aortic-dissection-vs-aaa.svg)
+
 - **Aortic Dissection:** **Sudden-onset, maximal-at-onset, tearing/ripping chest pain** radiating between the **scapulae**, often **migrating downward** as the tear propagates; unequal arm BPs/pulses, syncope, stroke symptoms, or acute early diastolic murmur (acute AR).
 - **Abdominal Aortic Aneurysm (AAA):** Most occur **infrarenally** (below renal arteries, above bifurcation). Often asymptomatic until **rupture**: **sudden abdominal/back/flank pain + hypotension + pulsatile abdominal mass** *(not all 3 are always present!)*.
 

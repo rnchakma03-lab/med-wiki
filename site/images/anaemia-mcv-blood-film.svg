@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <rect width="880" height="390" rx="14" fill="#ffffff"/>
+  <rect width="880" height="54" rx="14" fill="#334155"/>
+  <rect y="36" width="880" height="18" fill="#334155"/>
+  <text x="24" y="34" fill="#ffffff" font-size="17" font-weight="700">Anaemia Visual Approach by MCV &amp; Blood Film Pattern</text>
+  <text x="856" y="33" fill="#cbd5e1" font-size="12" text-anchor="end">Haematology Core</text>
+
+  <!-- Microcytic -->
+  <g transform="translate(24, 74)">
+    <rect width="266" height="294" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="133" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">Microcytic (MCV &lt; 80 fL)</text>
+    <!-- Small pale RBCs -->
+    <g transform="translate(24, 42)">
+      <rect width="218" height="72" rx="10" fill="#ffffff" stroke="#fecaca"/>
+      <circle cx="48" cy="36" r="14" fill="#fca5a5" stroke="#dc2626" stroke-width="2.5"/>
+      <circle cx="48" cy="36" r="8" fill="#ffffff"/>
+      <circle cx="106" cy="36" r="14" fill="#fca5a5" stroke="#dc2626" stroke-width="2.5"/>
+      <circle cx="106" cy="36" r="7" fill="#ffffff"/>
+      <circle cx="106" cy="36" r="3" fill="#dc2626"/>
+      <ellipse cx="168" cy="36" rx="17" ry="9" fill="#fca5a5" stroke="#dc2626" stroke-width="2.2"/>
+      <ellipse cx="168" cy="36" rx="9" ry="4" fill="#ffffff"/>
+      <text x="48" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">Hypochromic</text>
+      <text x="106" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">Target cell</text>
+      <text x="168" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">Pencil cell</text>
+    </g>
+    <text x="18" y="140" font-size="12" font-weight="700" fill="#991b1b">Mnemonic: TAILS</text>
+    <text x="18" y="162" font-size="11.5" fill="#334155">• <tspan font-weight="700">I</tspan>ron Deficiency (↓ ferritin, ↑ TIBC)</text>
+    <text x="18" y="182" font-size="11.5" fill="#334155">• <tspan font-weight="700">T</tspan>halassaemia (target cells, normal Fe)</text>
+    <text x="18" y="202" font-size="11.5" fill="#334155">• <tspan font-weight="700">A</tspan>naemia of Chronic Disease (↑ ferritin)</text>
+    <text x="18" y="222" font-size="11.5" fill="#334155">• <tspan font-weight="700">L</tspan>ead poisoning (basophilic stippling)</text>
+    <text x="18" y="242" font-size="11.5" fill="#334155">• <tspan font-weight="700">S</tspan>ideroblastic (ringed sideroblasts)</text>
+    <text x="18" y="274" font-size="10.5" font-weight="700" fill="#dc2626">Red flag: New IDA in men/post-menopause → GI scope!</text>
+  </g>
+
+  <!-- Normocytic -->
+  <g transform="translate(307, 74)">
+    <rect width="266" height="294" rx="12" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="133" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">Normocytic (MCV 80–100 fL)</text>
+    <!-- Normal + Schistocyte + Spherocyte -->
+    <g transform="translate(24, 42)">
+      <rect width="218" height="72" rx="10" fill="#ffffff" stroke="#99f6e4"/>
+      <circle cx="48" cy="36" r="18" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
+      <circle cx="48" cy="36" r="6" fill="#fecaca"/>
+      <path d="M96 24 L118 28 L112 46 L94 40 Z" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
+      <circle cx="168" cy="36" r="15" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+      <text x="48" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">Normal RBC</text>
+      <text x="106" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">Schistocyte</text>
+      <text x="168" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">Spherocyte</text>
+    </g>
+    <text x="18" y="140" font-size="12" font-weight="700" fill="#0f766e">Split by Reticulocyte Count!</text>
+    <text x="18" y="162" font-size="11.5" font-weight="700" fill="#0f172a">↑ Retics (Marrow Working):</text>
+    <text x="18" y="180" font-size="11" fill="#334155">• Acute blood loss</text>
+    <text x="18" y="196" font-size="11" fill="#334155">• Haemolysis (↑LDH, ↑bili, ↓haptoglobin)</text>
+    <text x="18" y="222" font-size="11.5" font-weight="700" fill="#0f172a">↓ Retics (Underproduction):</text>
+    <text x="18" y="240" font-size="11" fill="#334155">• CKD (↓ EPO) · ACD / Inflammation</text>
+    <text x="18" y="256" font-size="11" fill="#334155">• Bone marrow failure / infiltration</text>
+  </g>
+
+  <!-- Macrocytic -->
+  <g transform="translate(590, 74)">
+    <rect width="266" height="294" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="133" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">Macrocytic (MCV &gt; 100 fL)</text>
+    <!-- Large oval macrocyte + Hypersegmented neutrophil -->
+    <g transform="translate(24, 42)">
+      <rect width="218" height="72" rx="10" fill="#ffffff" stroke="#ddd6fe"/>
+      <ellipse cx="64" cy="36" rx="26" ry="18" fill="#fca5a5" stroke="#dc2626" stroke-width="2.2"/>
+      <ellipse cx="64" cy="36" rx="10" ry="6" fill="#fee2e2"/>
+      <!-- Hypersegmented neutrophil (6 lobes) -->
+      <circle cx="158" cy="36" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="147" cy="28" r="4" fill="#5b21b6"/>
+      <circle cx="157" cy="24" r="4" fill="#5b21b6"/>
+      <circle cx="168" cy="29" r="4" fill="#5b21b6"/>
+      <circle cx="167" cy="41" r="4" fill="#5b21b6"/>
+      <circle cx="156" cy="46" r="4" fill="#5b21b6"/>
+      <circle cx="146" cy="40" r="4" fill="#5b21b6"/>
+      <text x="64" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">Macro-ovalocyte</text>
+      <text x="158" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">Hyperseg. Neut (≥6)</text>
+    </g>
+    <text x="18" y="140" font-size="12" font-weight="700" fill="#5b21b6">Megaloblastic (DNA defect):</text>
+    <text x="18" y="160" font-size="11" fill="#334155">• <tspan font-weight="700">B12 deficiency</tspan> (subacute combined degen.)</text>
+    <text x="18" y="177" font-size="11" fill="#334155">• <tspan font-weight="700">Folate deficiency</tspan> (no neuro signs)</text>
+    <text x="18" y="204" font-size="12" font-weight="700" fill="#0f172a">Non-Megaloblastic:</text>
+    <text x="18" y="222" font-size="11" fill="#334155">• Alcohol · Liver disease · Hypothyroidism</text>
+    <text x="18" y="239" font-size="11" fill="#334155">• Reticulocytosis · Myelodysplasia (MDS)</text>
+    <text x="18" y="274" font-size="10.5" font-weight="700" fill="#dc2626">Trap: Never give folate alone before checking B12!</text>
+  </g>
+</svg>

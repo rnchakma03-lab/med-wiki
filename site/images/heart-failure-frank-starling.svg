@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <rect width="880" height="390" rx="14" fill="#ffffff"/>
+  <rect width="880" height="54" rx="14" fill="#be123c"/>
+  <rect y="36" width="880" height="18" fill="#be123c"/>
+  <text x="24" y="34" fill="#ffffff" font-size="17" font-weight="700">Heart Failure: Frank–Starling Curve &amp; Left vs Right Symptom Map</text>
+  <text x="856" y="33" fill="#ffe4e6" font-size="12" text-anchor="end">Cardiovascular Physiology</text>
+
+  <!-- Left Panel: Frank-Starling Graph -->
+  <g transform="translate(24, 72)">
+    <rect width="414" height="296" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="207" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Frank–Starling Curve</text>
+
+    <!-- Axes -->
+    <line x1="56" y1="246" x2="386" y2="246" stroke="#475569" stroke-width="2"/>
+    <line x1="56" y1="48" x2="56" y2="246" stroke="#475569" stroke-width="2"/>
+    <text x="220" y="274" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Preload (LVEDV / Filling Pressure) →</text>
+    <text x="22" y="148" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155" transform="rotate(-90, 22, 148)">Stroke Volume / CO →</text>
+
+    <!-- Congestion threshold -->
+    <line x1="256" y1="54" x2="256" y2="246" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="262" y="68" font-size="10" font-weight="700" fill="#dc2626">Pulmonary</text>
+    <text x="262" y="81" font-size="10" font-weight="700" fill="#dc2626">Oedema Zone</text>
+
+    <!-- Normal Curve -->
+    <path d="M56 246 C100 130 185 84 366 76" fill="none" stroke="#0f766e" stroke-width="3"/>
+    <text x="172" y="92" font-size="11" font-weight="700" fill="#0f766e">Normal Heart</text>
+
+    <!-- Improved with GDMT/Inotrope -->
+    <path d="M56 246 C115 170 200 136 366 130" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6,4"/>
+    <text x="282" y="122" font-size="10.5" font-weight="700" fill="#1d4ed8">GDMT / Inotrope</text>
+
+    <!-- HFrEF Curve -->
+    <path d="M56 246 C125 202 220 186 366 184" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+    <text x="278" y="206" font-size="11.5" font-weight="700" fill="#dc2626">HFrEF (↓ Contractility)</text>
+
+    <!-- Diuretic arrow -->
+    <path d="M312 184 H210" stroke="#d97706" stroke-width="2.6"/>
+    <polygon points="210,179 198,184 210,189" fill="#d97706"/>
+    <text x="256" y="226" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">← Frusemide shifts left (relieves congestion)</text>
+  </g>
+
+  <!-- Right Panel: Left vs Right HF Symptoms -->
+  <g transform="translate(454, 72)">
+    <rect width="402" height="142" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="18" y="26" font-size="13.5" font-weight="700" fill="#1e40af">Left-Sided HF ("Lungs" — Backward Failure)</text>
+    <text x="18" y="48" font-size="11.5" fill="#334155">• Exertional dyspnoea, <tspan font-weight="700">Orthopnoea</tspan>, <tspan font-weight="700">PND</tspan></text>
+    <text x="18" y="68" font-size="11.5" fill="#334155">• Bibasal fine inspiratory crackles, S3 gallop ("Kentucky")</text>
+    <text x="18" y="88" font-size="11.5" fill="#334155">• Pink frothy sputum (acute pulmonary oedema)</text>
+    <text x="18" y="108" font-size="11.5" font-weight="700" fill="#1d4ed8">• CXR ABCDE: Alveolar bat-wing, Kerley B, Cardiomegaly, Dilated upper lobe veins, Effusions</text>
+
+    <rect y="154" width="402" height="142" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="18" y="180" font-size="13.5" font-weight="700" fill="#92400e">Right-Sided HF ("Rest of Body" — Systemic)</text>
+    <text x="18" y="202" font-size="11.5" fill="#334155">• <tspan font-weight="700">Elevated JVP</tspan> (+ positive hepatojugular reflux)</text>
+    <text x="18" y="222" font-size="11.5" fill="#334155">• Bilateral pitting peripheral oedema (ankles / sacrum)</text>
+    <text x="18" y="242" font-size="11.5" fill="#334155">• Tender hepatomegaly ("nutmeg liver") &amp; ascites</text>
+    <text x="18" y="262" font-size="11.5" font-weight="700" fill="#b45309">• Most common cause of RHF = Left-sided HF (also Cor Pulmonale)</text>
+  </g>
+</svg>

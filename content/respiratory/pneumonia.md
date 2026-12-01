@@ -51,6 +51,8 @@ ALERT: Failure to Improve or Persistent Fever → Look for Complications: Parapn
 
 ## Investigations & Labs
 
+![Chest X-Ray & Bedside Exam Pattern Recognition: Lobar Pneumonia vs Pleural Effusion vs Tension Pneumothorax vs Pulmonary Oedema](images/cxr-respiratory-patterns.svg)
+
 1. **Chest X-Ray (Cornerstone):** Air = black; **consolidation = white opacity**. Look for lobar vs. patchy bronchopneumonia vs. interstitial pattern, **multilobar involvement**, or **pleural effusion** (blunted costophrenic angle).
 2. **Bloods:** **FBE** (neutrophilia in bacterial), **UEC** (urea for CURB-65, dehydration, sepsis, antibiotic dosing), CRP, **ABG/VBG** if SpO₂ < 92% or severe distress.
 3. **Microbiology:** **Sputum MCS + Gram stain**, **Blood cultures** (moderate/severe CAP or HAP), **Nasopharyngeal viral PCR** (Influenza, RSV, COVID-19), atypical serology / urinary antigens (*Legionella*, pneumococcal).

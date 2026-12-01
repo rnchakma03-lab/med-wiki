@@ -52,6 +52,8 @@ ALERT: Always check for Effective Arterial Underfilling — Tense ascites/oedema
 
 ## Investigations & Staging
 
+![Chronic Liver Disease & Cirrhosis: Head-to-Toe Visual Stigmata Map (Scleral Icterus, Spider Naevi, Gynaecomastia, Caput Medusae, Ascites, Palmar Erythema & Asterixis)](images/cirrhosis-stigmata-map.svg)
+
 - **Fibrosis Assessment:** **FibroScan (elastography)** (< 10 kPa rules out advanced fibrosis; **> 15 kPa** strongly suggests cirrhosis; **≥ 25 kPa** clinically significant portal HTN).
 - **Severity & Transplant Scores:**
   - **Child–Pugh (A / B / C):** 5 components — **Bilirubin, Albumin, INR, Ascites, Encephalopathy**.

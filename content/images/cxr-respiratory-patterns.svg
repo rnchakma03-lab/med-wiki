@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <rect width="880" height="410" rx="14" fill="#ffffff"/>
+  <rect width="880" height="54" rx="14" fill="#0f172a"/>
+  <rect y="36" width="880" height="18" fill="#0f172a"/>
+  <text x="24" y="34" fill="#ffffff" font-size="17" font-weight="700">Chest X-Ray Pattern Recognition: 4 Must-Know Ward Presentations</text>
+  <text x="856" y="33" fill="#94a3b8" font-size="12" text-anchor="end">Radiology &amp; Exam Signs</text>
+
+  <!-- Panel 1: Lobar Pneumonia -->
+  <g transform="translate(22, 72)">
+    <rect width="200" height="316" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="100" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Lobar Pneumonia</text>
+    <!-- CXR Box -->
+    <rect x="18" y="36" width="164" height="150" rx="10" fill="#0f172a"/>
+    <!-- Trachea (central) -->
+    <rect x="96" y="42" width="8" height="36" rx="3" fill="#334155"/>
+    <!-- Left & Right lungs -->
+    <path d="M90 64 C56 64 38 106 38 164 H88 Z" fill="#1e293b"/>
+    <path d="M110 64 C144 64 162 106 162 164 H112 Z" fill="#1e293b"/>
+    <!-- Right Lower Lobe white consolidation + air bronchograms -->
+    <path d="M38 118 H88 V164 H38 Z" fill="#e2e8f0" opacity="0.9"/>
+    <path d="M68 124 L54 146 M68 124 L76 150" stroke="#1e293b" stroke-width="2"/>
+    <text x="100" y="180" text-anchor="middle" font-size="9.5" fill="#94a3b8">White-out + Air bronchograms</text>
+    <!-- Exam signs -->
+    <text x="14" y="208" font-size="11" font-weight="700" fill="#1d4ed8">Bedside Exam:</text>
+    <text x="14" y="226" font-size="10.5" fill="#334155">• Trachea: Central</text>
+    <text x="14" y="243" font-size="10.5" fill="#334155">• Percussion: Dull</text>
+    <text x="14" y="260" font-size="10.5" fill="#334155">• Bronchial breath sounds</text>
+    <text x="14" y="277" font-size="10.5" fill="#334155">• Coarse crackles + ↑ VR</text>
+    <text x="14" y="298" font-size="10.5" font-weight="700" fill="#0f766e">Tx: Antibiotics (CURB-65)</text>
+  </g>
+
+  <!-- Panel 2: Pleural Effusion -->
+  <g transform="translate(234, 72)">
+    <rect width="200" height="316" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="100" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">2. Pleural Effusion</text>
+    <rect x="18" y="36" width="164" height="150" rx="10" fill="#0f172a"/>
+    <rect x="96" y="42" width="8" height="36" rx="3" fill="#334155"/>
+    <path d="M90 64 C56 64 38 106 38 164 H88 Z" fill="#1e293b"/>
+    <path d="M110 64 C144 64 162 106 162 164 H112 Z" fill="#1e293b"/>
+    <!-- Meniscus fluid level on left base (viewer right) -->
+    <path d="M112 132 Q138 144 162 114 V164 H112 Z" fill="#cbd5e1"/>
+    <text x="100" y="180" text-anchor="middle" font-size="9.5" fill="#93c5fd">Meniscus sign + blunted CPA</text>
+    <text x="14" y="208" font-size="11" font-weight="700" fill="#1e40af">Bedside Exam:</text>
+    <text x="14" y="226" font-size="10.5" fill="#334155">• Trachea: Central / away if huge</text>
+    <text x="14" y="243" font-size="10.5" font-weight="700" fill="#1e40af">• Percussion: STONY DULL</text>
+    <text x="14" y="260" font-size="10.5" fill="#334155">• ↓ Breath sounds + ↓ VR</text>
+    <text x="14" y="277" font-size="10.5" fill="#334155">• Light's Criteria (Ex vs Trans)</text>
+    <text x="14" y="298" font-size="10.5" font-weight="700" fill="#1d4ed8">Tx: US-guided thoracentesis</text>
+  </g>
+
+  <!-- Panel 3: Tension Pneumothorax -->
+  <g transform="translate(446, 72)">
+    <rect width="200" height="316" rx="12" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="100" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">3. Tension Pneumothorax</text>
+    <rect x="18" y="36" width="164" height="150" rx="10" fill="#0f172a"/>
+    <!-- Shifted trachea! -->
+    <path d="M98 42 L114 78" stroke="#f87171" stroke-width="6" stroke-linecap="round"/>
+    <!-- Jet black air on viewer left + collapsed lung nub -->
+    <path d="M90 64 C56 64 38 106 38 164 H88 Z" fill="#020617"/>
+    <ellipse cx="78" cy="120" rx="12" ry="24" fill="#64748b"/>
+    <path d="M116 64 C146 64 162 106 162 164 H116 Z" fill="#1e293b"/>
+    <text x="100" y="180" text-anchor="middle" font-size="9.5" fill="#fca5a5">Jet black + Trachea shifted AWAY</text>
+    <text x="14" y="208" font-size="11" font-weight="700" fill="#dc2626">Bedside Exam (EMERGENCY!):</text>
+    <text x="14" y="226" font-size="10.5" font-weight="700" fill="#dc2626">• Trachea shifted AWAY</text>
+    <text x="14" y="243" font-size="10.5" fill="#334155">• Percussion: HYPERRESONANT</text>
+    <text x="14" y="260" font-size="10.5" fill="#334155">• Absent breath sounds + ↑JVP</text>
+    <text x="14" y="277" font-size="10.5" fill="#334155">• Hypotension / shock</text>
+    <text x="14" y="298" font-size="10.5" font-weight="700" fill="#dc2626">DON'T WAIT FOR CXR → Decompress!</text>
+  </g>
+
+  <!-- Panel 4: Pulmonary Oedema -->
+  <g transform="translate(658, 72)">
+    <rect width="200" height="316" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="100" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">4. Pulmonary Oedema</text>
+    <rect x="18" y="36" width="164" height="150" rx="10" fill="#0f172a"/>
+    <rect x="96" y="42" width="8" height="36" rx="3" fill="#334155"/>
+    <path d="M90 64 C56 64 38 106 38 164 H88 Z" fill="#1e293b"/>
+    <path d="M110 64 C144 64 162 106 162 164 H112 Z" fill="#1e293b"/>
+    <!-- Bat-wing perihilar haze + big heart -->
+    <ellipse cx="76" cy="112" rx="22" ry="26" fill="#e2e8f0" opacity="0.65"/>
+    <ellipse cx="124" cy="112" rx="22" ry="26" fill="#e2e8f0" opacity="0.65"/>
+    <ellipse cx="106" cy="144" rx="26" ry="20" fill="#94a3b8" opacity="0.9"/>
+    <text x="100" y="180" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Bat-wing + Cardiomegaly</text>
+    <text x="14" y="208" font-size="11" font-weight="700" fill="#5b21b6">Bedside Exam:</text>
+    <text x="14" y="226" font-size="10.5" fill="#334155">• Bibasal fine crackles</text>
+    <text x="14" y="243" font-size="10.5" fill="#334155">• Orthopnoea, PND, pink sputum</text>
+    <text x="14" y="260" font-size="10.5" fill="#334155">• ↑ JVP, S3 gallop, leg oedema</text>
+    <text x="14" y="277" font-size="10.5" fill="#334155">• CXR: ABCDE mnemonic</text>
+    <text x="14" y="298" font-size="10.5" font-weight="700" fill="#5b21b6">Tx: Sit up, O₂/CPAP, IV Frusemide</text>
+  </g>
+</svg>

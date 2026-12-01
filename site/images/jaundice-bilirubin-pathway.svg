@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <rect width="880" height="390" rx="14" fill="#ffffff"/>
+  <rect width="880" height="54" rx="14" fill="#b45309"/>
+  <rect y="36" width="880" height="18" fill="#b45309"/>
+  <text x="24" y="34" fill="#ffffff" font-size="17" font-weight="700">Jaundice &amp; LFT Pattern Pathway: Pre-Hepatic → Hepatic → Post-Hepatic</text>
+  <text x="856" y="33" fill="#fef3c7" font-size="12" text-anchor="end">Hepatobiliary Reasoning</text>
+
+  <!-- Arrows between columns -->
+  <path d="M286 185 H310" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="310,179 322,185 310,191" fill="#94a3b8"/>
+  <path d="M566 185 H590" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="590,179 602,185 590,191" fill="#94a3b8"/>
+
+  <!-- Column 1: Pre-Hepatic -->
+  <g transform="translate(24, 76)">
+    <rect width="260" height="292" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+    <rect width="260" height="44" rx="12" fill="#fef3c7"/>
+    <rect y="30" width="260" height="14" fill="#fef3c7"/>
+    <text x="130" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">1. Pre-Hepatic (Unconjugated)</text>
+
+    <text x="16" y="70" font-size="11.5" font-weight="700" fill="#b45309">Mechanism:</text>
+    <text x="16" y="88" font-size="11" fill="#334155">↑ RBC breakdown → unconjugated</text>
+    <text x="16" y="103" font-size="11" fill="#334155">bilirubin (lipid-soluble, bound to albumin)</text>
+
+    <rect x="14" y="118" width="232" height="72" rx="8" fill="#ffffff" stroke="#fde68a"/>
+    <text x="24" y="137" font-size="11" font-weight="700" fill="#0f172a">Lab Signature:</text>
+    <text x="24" y="155" font-size="11" fill="#334155">• ↑ Unconjugated bilirubin</text>
+    <text x="24" y="171" font-size="11" fill="#334155">• Normal ALT/AST/ALP · ↑ Retics, ↑ LDH</text>
+    <text x="24" y="184" font-size="10.5" fill="#0f766e" font-weight="600">• Urine bilirubin: NEGATIVE (normal urine)</text>
+
+    <text x="16" y="214" font-size="11.5" font-weight="700" fill="#0f172a">Key Causes:</text>
+    <text x="16" y="232" font-size="11" fill="#475569">• Haemolytic anaemia (↓ haptoglobin)</text>
+    <text x="16" y="249" font-size="11" fill="#475569">• Gilbert syndrome (benign, stress/fasting)</text>
+    <text x="16" y="266" font-size="11" fill="#475569">• Resorbing large haematoma</text>
+  </g>
+
+  <!-- Column 2: Hepatic -->
+  <g transform="translate(324, 76)">
+    <rect width="240" height="292" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+    <rect width="240" height="44" rx="12" fill="#fee2e2"/>
+    <rect y="30" width="240" height="14" fill="#fee2e2"/>
+    <text x="120" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">2. Hepatic (Hepatocellular)</text>
+
+    <text x="16" y="70" font-size="11.5" font-weight="700" fill="#dc2626">Mechanism:</text>
+    <text x="16" y="88" font-size="11" fill="#334155">Hepatocyte necrosis → impaired</text>
+    <text x="16" y="103" font-size="11" fill="#334155">conjugation AND excretion (mixed)</text>
+
+    <rect x="14" y="118" width="212" height="72" rx="8" fill="#ffffff" stroke="#fecaca"/>
+    <text x="24" y="137" font-size="11" font-weight="700" fill="#0f172a">Lab Signature:</text>
+    <text x="24" y="155" font-size="11" fill="#dc2626" font-weight="700">• ↑↑ ALT &amp; AST (&gt;&gt; ALP)</text>
+    <text x="24" y="171" font-size="11" fill="#334155">• Mixed bilirubin (conj + unconj)</text>
+    <text x="24" y="184" font-size="10.5" fill="#991b1b" font-weight="600">• Check INR &amp; Albumin (synthetic fn!)</text>
+
+    <text x="16" y="214" font-size="11.5" font-weight="700" fill="#0f172a">Key Causes:</text>
+    <text x="16" y="232" font-size="11" fill="#475569">• Viral hepatitis (A, B, C, E)</text>
+    <text x="16" y="249" font-size="11" fill="#475569">• Paracetamol / DILI / Ischaemia (&gt;1000)</text>
+    <text x="16" y="266" font-size="11" fill="#475569">• Alcohol (AST:ALT &gt; 2:1) / MASLD</text>
+  </g>
+
+  <!-- Column 3: Post-Hepatic -->
+  <g transform="translate(604, 76)">
+    <rect width="252" height="292" rx="12" fill="#f0fdfa" stroke="#99f6e4"/>
+    <rect width="252" height="44" rx="12" fill="#ccfbf1"/>
+    <rect y="30" width="252" height="14" fill="#ccfbf1"/>
+    <text x="126" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">3. Post-Hepatic (Cholestatic)</text>
+
+    <text x="16" y="70" font-size="11.5" font-weight="700" fill="#0f766e">Mechanism:</text>
+    <text x="16" y="88" font-size="11" fill="#334155">Biliary obstruction → water-soluble</text>
+    <text x="16" y="103" font-size="11" fill="#334155">conjugated bilirubin backs up into blood</text>
+
+    <rect x="14" y="118" width="224" height="72" rx="8" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="24" y="137" font-size="11" font-weight="700" fill="#0f172a">Lab &amp; Symptom Triad:</text>
+    <text x="24" y="155" font-size="11" fill="#0f766e" font-weight="700">• ↑↑ ALP &amp; GGT + ↑ Conjugated bili</text>
+    <text x="24" y="171" font-size="11" fill="#334155">• Dark tea-coloured urine + Pale stools</text>
+    <text x="24" y="184" font-size="10.5" fill="#0f766e" font-weight="600">• Pruritus (bile salts) · First test: RUQ US</text>
+
+    <text x="16" y="214" font-size="11.5" font-weight="700" fill="#0f172a">Key Causes:</text>
+    <text x="16" y="232" font-size="11" fill="#475569">• Choledocholithiasis (painful ± fever)</text>
+    <text x="16" y="249" font-size="11" fill="#dc2626" font-weight="600">• Head of pancreas Ca (painless!)</text>
+    <text x="16" y="266" font-size="11" fill="#475569">• Ascending cholangitis (Charcot triad)</text>
+  </g>
+</svg>

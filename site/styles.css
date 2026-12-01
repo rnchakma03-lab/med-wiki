@@ -2345,3 +2345,165 @@ body[data-mode="study"] .clinical-caption:not(.revealed)::after {
   font-size: 16px;
   cursor: pointer;
 }
+
+/* ---------------- Triads, Pentads & Memory Tricks ---------------- */
+.badge-mnemonic {
+  background: var(--study-soft);
+  color: var(--study);
+  border: 1px solid var(--study-border);
+}
+.article-mnemonic-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.article-mnemonic-card {
+  border: 1px solid var(--study-border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-xs);
+}
+.article-mnemonic-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mnemonic-code {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--study);
+  background: var(--study-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.article-mnemonic-pearl {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.triad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.triad-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-xs);
+}
+.triad-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.triad-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.triad-disease-sub {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-top: 2px;
+}
+.triad-mnemonic-banner {
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--study-soft);
+  border: 1px solid var(--study-border);
+  color: var(--study);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+.triad-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.triad-node-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.triad-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.triad-pearl {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.triad-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+.triad-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.triad-link:hover { text-decoration: underline; }
+
+.triad-masked {
+  position: relative;
+  color: transparent !important;
+  background: var(--study-soft) !important;
+  border: 1px dashed var(--study-border) !important;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  min-height: 36px;
+}
+.triad-masked * {
+  visibility: hidden;
+}
+.triad-masked::after {
+  content: attr(data-mask-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--study);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px;
+  text-align: center;
+}
